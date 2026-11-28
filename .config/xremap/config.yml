@@ -1,9 +1,6 @@
 # macOS-style shortcuts, surgically — everything unmapped passes through to niri.
 # Combo note: the Wooting 60HE is remapped so the key next to space (Mac Command
 # position) sends Super, and the one beside it (Mac Option position) sends Alt.
-# Commented-out rules: Mac-style shortcuts given up for niri's Mod+W/A/S/D, Mod+C
-# and Mod+V. Uncomment one to bring it back; xremap takes the key before niri sees
-# it. The pre-WASD niri and xremap config is at git tag niri-before-wasd.
 
 keymap:
   # ─── Browser: Mac-style tab shortcuts ───
@@ -21,23 +18,27 @@ keymap:
     application:
       not: [com.mitchellh.ghostty]
     remap:
-      # Super-a: Ctrl-a           # select all (niri: Mod+A focuses left)
-      # Super-c: Ctrl-c           # copy (niri: Mod+C centers the window)
-      # Super-v: Ctrl-v           # paste (niri: Mod+V floats the window)
-      # Super-w: Ctrl-w           # close tab (niri: Mod+W focuses up)
-      # Super-s: Ctrl-s           # save (niri: Mod+S focuses down)
+      Super-a: Ctrl-a             # select all
+      Super-c: Ctrl-c             # copy
+      Super-x: Ctrl-x             # cut
+      Super-v: Ctrl-v             # paste
+      Super-z: Ctrl-z             # undo
+      Super-Shift-z: Ctrl-Shift-z # redo
+      Super-w: Ctrl-w             # close tab
+      Super-s: Ctrl-s             # save
       Alt-BackSpace: Ctrl-BackSpace              # delete word back
       Super-BackSpace: [Shift-Home, BackSpace]   # delete to line start
 
   # ─── Terminal: same finger memory, terminal dialect ───
+  # No cut/undo here: Ctrl-z in a shell suspends the running program.
   - name: mac clipboard and deletion (terminal)
     exact_match: true
     application:
       only: [com.mitchellh.ghostty]
     remap:
-      # Super-a: Ctrl-Shift-a     # ghostty: select_all (niri: Mod+A focuses left)
-      # Super-c: Ctrl-Shift-c     # ghostty: copy (niri: Mod+C centers the window)
-      # Super-v: Ctrl-Shift-v     # ghostty: paste (niri: Mod+V floats the window)
-      # Super-w: Ctrl-w           # ghostty: close_tab (niri: Mod+W focuses up)
+      Super-a: Ctrl-Shift-a       # ghostty: select_all
+      Super-c: Ctrl-Shift-c       # ghostty: copy
+      Super-v: Ctrl-Shift-v       # ghostty: paste
+      Super-w: Ctrl-w             # ghostty: close_tab
       Super-BackSpace: Ctrl-u     # shell: delete to line start
       # Alt-BackSpace passes through: readline's native delete word back
