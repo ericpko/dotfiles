@@ -4,8 +4,25 @@ This repo contains my personal dotfiles. It probably won't be useful to anyone e
 # New system install
 Install everything in the following order.
 
+## Packages
+Install the core tools in one go, then work through the sections below for
+anything that needs manual setup.
+
+macOS:
+```bash
+brew install gh helix nushell starship bat eza lazygit dust fd lf procs ripgrep sd taplo tealdeer tree-sitter fzf yazi zoxide just atuin fastfetch bottom btop carapace glow llmfit croc mole
+brew install --cask ghostty stats
+```
+
+Arch Linux (note the different package names: github-cli, taplo-cli, tree-sitter-cli):
+```bash
+paru -S --needed github-cli helix nushell starship bat eza lazygit dust fd lf procs ripgrep sd taplo-cli tealdeer tree-sitter-cli fzf yazi zoxide just atuin fastfetch bottom btop carapace glow llmfit croc dysk ghostty impala bluetui mpv sidra-bin
+```
+
+- gh auth login
+
+
 ## Fonts
-- brew install --cask font-sf-pro
 - brew install --cask font-jetbrains-mono-nerd-font
 - brew install --cask font-meslo-lg-nerd-font
 - brew install --cask font-noto-nerd-font
@@ -21,48 +38,55 @@ Install everything in the following order.
 - brew install --cask font-maple-mono-nf
 
 
-## Nushell
-- brew install nushell
-
-
 ## oh-my-zsh
 Oh-my-zsh can be installed through homebrew or git. It's easier just to go through git and install them as plugins.
 Instructions are on the homebrew page if you decide to install through brew.
 
 1. install [oh-my-zsh](https://ohmyz.sh)
   - Use carapace completions instead of zsh-completions
-  - brew install carapace
 1. install [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions/blob/master/INSTALL.md)
 1. install [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
 
 
 ## Terminal
-1. brew install --cask ghostty@tip
-  - Install Ghostty from the website, not homebrew. Ghostty has it's own auto updates.
+1. Ghostty comes from the Packages one-liners
+  - Ghostty is installed through the package manager, not the website: rex sits on top of it, so Ghostty rarely gets opened and its own auto-update won't run.
   - On MacOS, go to settings > Keyboard > Keyboard Shortcuts... > App Shortcuts > Add App Ghostty Title: Hide Ghostty, then make a random new bind for Hide Ghostty
 1. brew install --cask rex
-1. brew install helix
-1. brew install starship
+  - Reminder to download rex manually for now: still in beta with no cask yet, and it has its own auto updates.
 1. clone this repo into $HOME/Developer and copy dotfiles into correct places
 
 
 ## Languages
 
 ### Rust Language
-1. Install Rust
-  - https://rust-lang.org/tools/install/
-1. rustup component add rust-analyzer
-1. Use package manager (brew or pacman/paru/yay) to install these:
-1. cargo install cargo-binstall
-1. cargo install cargo-update
-1. cargo install cargo-edit
-1. cargo install bacon
-  - this is the new cargo-watch
-1. cargo install sqlx-cli
+macOS: install Rust from the [website](https://rust-lang.org/tools/install/) first, then:
+```bash
+brew install cargo-binstall cargo-update cargo-edit cargo-audit bacon sqlx-cli
+```
+
+Arch Linux: skip the website, this installs Rust too:
+```bash
+paru -S --needed rustup cargo-binstall cargo-update cargo-edit cargo-audit bacon sqlx-cli && rustup default stable
+```
+
+Then on both: `rustup component add rust-analyzer`
 
 
 ### Bun
 - curl -fsSL https://bun.sh/install | bash
+
+
+### Web Development
+macOS:
+```bash
+brew install typescript typescript-language-server vscode-langservers-extracted tailwindcss-language-server playwright-cli
+```
+
+Arch Linux (vscode-langservers-extracted is split into separate packages; playwright-cli is from the AUR):
+```bash
+paru -S --needed typescript typescript-language-server vscode-css-languageserver vscode-html-languageserver vscode-json-languageserver eslint-language-server tailwindcss-language-server playwright-cli
+```
 
 
 ### Zig Language
@@ -82,15 +106,6 @@ Instructions are on the homebrew page if you decide to install through brew.
 - check helix --health
 - add [pyrefly](https://pyrefly.org/en/docs/IDE/#helix) to helix
 
-
-### Web Development
-- brew install typescript
-- brew install typescript-language-server
-- brew install vscode-langservers-extracted
-- brew install tailwindcss-language-server
-- brew install --cask hoppscotch
-- brew install --cask yaak
-- brew install playwright-cli
 
 
 ## AI Tools
@@ -114,20 +129,6 @@ Instructions are on the homebrew page if you decide to install through brew.
 https://terminaltrove.com/
 https://terminaltrove.com/language/rust/
 
-Install everything in one go (mole is macOS only, dysk is Linux only):
-
-macOS:
-```bash
-brew install gh starship bat eza lazygit dust fd lf procs ripgrep sd taplo tealdeer tree-sitter fzf yazi zoxide just atuin fastfetch bottom btop carapace glow llmfit herdr croc mole
-```
-
-Arch Linux (note the different package names: github-cli, taplo-cli, tree-sitter-cli):
-```bash
-paru -S --needed github-cli starship bat eza lazygit dust fd lf procs ripgrep sd taplo-cli tealdeer tree-sitter-cli fzf yazi zoxide just atuin fastfetch bottom btop carapace glow llmfit herdr croc dysk impala bluetui mpv
-```
-
-- gh auth login
-
 Optional (not always installed):
 - ollama
 - jj
@@ -138,7 +139,6 @@ Optional (not always installed):
   - tinymist, typstyle
   - [Zathura](https://github.com/homebrew-zathura/homebrew-zathura) is a pdf viewer in the terminal
 - frpc
-- zellij
 
 
 ### Applications
@@ -225,16 +225,6 @@ address out of this public repo.
 - fix ghostty terminfo
   - this might be fixed in Linux by default in the future
 - [niri animations](https://github.com/XansiVA/nirimation)
-- yay impala
-- yay bluetui
-- paru mpv
-- yay zathura
-  - install zathura mupdf as well
-- yay cider
-  - check email for code
-- Idle/lock is handled by noctalia. Alternatives for reference:
-  - [stasis](https://github.com/saltnpepper97/stasis)
-  - swayidle
 
 
 ## VPS
