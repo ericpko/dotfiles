@@ -39,6 +39,7 @@ plugins=(git colored-man-pages zsh-autosuggestions
          zsh-syntax-highlighting sudo copypath)
 
 source $ZSH/oh-my-zsh.sh
+source <(carapace _carapace)
 
 # ────────────── Aliases: config ──────────────
 alias zshconfig="$EDITOR ~/.zshrc"
